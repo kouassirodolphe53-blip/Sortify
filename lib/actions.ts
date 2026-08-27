@@ -3,7 +3,7 @@ import { hash } from "argon2";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { auth, signIn, signOut } from "@/auth";
+import { getSession, signIn, signOut } from "@/auth";
 import type { Status } from "@prisma/client";
 
 type TaskCreateData = {
@@ -25,7 +25,7 @@ function parseTags(raw: string | undefined) {
 }
 
 export async function createTask(formData: FormData) {
-  const session = await auth();
+  const session = await getSession();
   const title = formData.get("title")?.toString()?.trim();
   const description = formData.get("description")?.toString().trim() || undefined;
   const dueDateValue = formData.get("dueDate")?.toString();
@@ -112,7 +112,7 @@ export async function registerAction(formData: FormData) {
 }
 
 export async function signInAction(formData: FormData) {
-  await signIn("credentials", formData);
+  await signIn("credentials", { ...Object.fromEntries(formData), redirectTo: "/todos" });
 }
 
 export async function signOutAction() {

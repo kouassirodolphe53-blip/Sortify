@@ -1,0 +1,1105 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --card: #ffffff;
+  --card-foreground: #171717;
+
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+
+  --border: #e4e4e7;
+
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+
+  --form-label: #374151;
+  --form-placeholder: #6b7280;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =========================================================
+   MODE SOMBRE
+   ========================================================= */
+
+.theme-dark {
+  --background: #060b4f;
+  --foreground: #f8fafc;
+
+  --card: #10175c;
+  --card-foreground: #f8fafc;
+
+  --muted: #111747;
+  --muted-foreground: #cbd5e1;
+
+  --border: rgb(255 255 255 / 10%);
+
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+
+  --form-label: #d1d5db;
+  --form-placeholder: #9ca3af;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.theme-light .theme-page {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+}
+
+.theme-dark .theme-page {
+  background-color: #060b4f !important;
+  color: #f8fafc !important;
+}
+
+/* =========================================================
+   CARTES GENERALES
+   ========================================================= */
+
+.theme-light .theme-card {
+  background-color: #ffffff !important;
+  border-color: #e4e4e7 !important;
+  color: #171717 !important;
+}
+
+.theme-dark .theme-card {
+  background-color: #10175c !important;
+  border-color: rgb(255 255 255 / 10%) !important;
+  color: #f8fafc !important;
+}
+
+/* =========================================================
+   CARTES DE TÂCHES
+   =========================================================
+   
+   IMPORTANT :
+   
+   MODE CLAIR
+   Fond blanc
+       ↓
+   Carte tâche BLEU NUIT
+       ↓
+   Texte BLANC
+   
+   MODE SOMBRE
+   Fond bleu nuit
+       ↓
+   Carte tâche BLANCHE
+       ↓
+   Texte SOMBRE
+   ========================================================= */
+
+
+/* MODE CLAIR → CARTE SOMBRE */
+.theme-light .theme-task-card {
+  background-color: #060b4f !important;
+  color: #f8fafc !important;
+}
+
+/* MODE SOMBRE → CARTE BLANCHE */
+.theme-dark .theme-task-card {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+}
+
+/* MODE SOMBRE : carte blanche */
+
+.theme-dark .theme-task-card {
+  background-color: #ffffff !important;
+  border-color: #e4e4e7 !important;
+  color: #171717 !important;
+}
+
+/* Titre de la tâche en mode sombre */
+
+.theme-dark .theme-task-card .theme-task-title {
+  color: #171717 !important;
+}
+
+/* Texte secondaire en mode sombre */
+
+.theme-dark .theme-task-card .theme-task-secondary {
+  color: #52525b !important;
+}
+
+/* =========================================================
+   TEXTE SECONDAIRE
+   ========================================================= */
+
+.theme-light .theme-secondary {
+  color: #52525b !important;
+}
+
+.theme-dark .theme-secondary {
+  color: #cbd5e1 !important;
+}
+
+/* =========================================================
+   TITRE PRINCIPAL DU HERO
+   =========================================================
+   
+   Le titre doit rester BLANC dans les deux thèmes.
+   
+   La partie violette du titre est conservée par la classe
+   ou le style déjà présent dans le JSX.
+   ========================================================= */
+
+.theme-light .theme-heading {
+  color: #ffffff !important;
+}
+
+.theme-dark .theme-heading {
+  color: #ffffff !important;
+}
+
+/* Empêche les titres contenus dans des cartes de devenir blancs
+   par erreur */
+
+.theme-light .theme-card h1,
+.theme-light .theme-card h2,
+.theme-light .theme-card h3 {
+  color: #171717;
+}
+
+/* =========================================================
+   CONTROLES
+   ========================================================= */
+
+.theme-light .theme-control {
+  background-color: #f4f4f5 !important;
+  color: #27272a !important;
+}
+
+.theme-dark .theme-control {
+  background-color: rgb(255 255 255 / 10%) !important;
+  color: #f8fafc !important;
+}
+
+/* =========================================================
+   TAGS
+   ========================================================= */
+
+.theme-light .theme-tag {
+  background-color: #ede9fe !important;
+  color: #6d28d9 !important;
+}
+
+.theme-dark .theme-tag {
+  background-color: #312e81 !important;
+  color: #e0e7ff !important;
+}
+
+/* =========================================================
+   ELEMENT FLOTTANT
+   ========================================================= */
+
+.theme-light .theme-floating {
+  background-color: #ffffff !important;
+  border-color: #e4e4e7 !important;
+  color: #27272a !important;
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.theme-light .theme-input {
+  background-color: #ffffff !important;
+  border-color: #d4d4d8 !important;
+  color: #18181b !important;
+}
+
+.theme-dark .theme-input {
+  background-color: #111747 !important;
+  border-color: rgb(255 255 255 / 18%) !important;
+  color: #f8fafc !important;
+}
+
+.theme-input::placeholder {
+  color: var(--form-placeholder);
+}
+
+/* =========================================================
+   FORMULAIRES
+   ========================================================= */
+
+.form-label {
+  color: var(--form-label);
+}
+
+.form-placeholder::placeholder {
+  color: var(--form-placeholder);
+}
+
+/* =========================================================
+   BOUTON PRINCIPAL AUTHENTIFICATION
+   ========================================================= */
+
+.theme-light .theme-auth-primary {
+  background-color: #8b5cf6 !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .theme-auth-primary {
+  background-color: #8b5cf6 !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   ANIMATIONS DE LA CARTE DEMO
+   ========================================================= */
+
+@keyframes cardStatusColor {
+  0%,
+  30% {
+    background-color: #e4e4e7;
+    border-color: #d4d4d8;
+  }
+
+  36%,
+  63% {
+    background-color: #fde68a;
+    border-color: #fcd34d;
+  }
+
+  69%,
+  96% {
+    background-color: #22c55e;
+    border-color: #22c55e;
+  }
+
+  100% {
+    background-color: #e4e4e7;
+    border-color: #d4d4d8;
+  }
+}
+
+@keyframes cardCheckFade {
+  0%,
+  63% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  72%,
+  96% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes pillFade1 {
+  0%,
+  30% {
+    opacity: 1;
+  }
+
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pillFade2 {
+  0%,
+  30% {
+    opacity: 0;
+  }
+
+  36%,
+  63% {
+    opacity: 1;
+  }
+
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pillFade3 {
+  0%,
+  63% {
+    opacity: 0;
+  }
+
+  69%,
+  96% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.status-demo-box {
+  animation: cardStatusColor 9s ease-in-out infinite;
+}
+
+.status-demo-check {
+  animation: cardCheckFade 9s ease-in-out infinite;
+}
+
+.status-demo-pill-1 {
+  animation: pillFade1 9s ease-in-out infinite;
+}
+
+.status-demo-pill-2 {
+  animation: pillFade2 9s ease-in-out infinite;
+}
+
+.status-demo-pill-3 {
+  animation: pillFade3 9s ease-in-out infinite;
+}
+
+/* =========================================================
+   ACCESSIBILITÉ
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .status-demo-box,
+  .status-demo-check,
+  .status-demo-pill-1,
+  .status-demo-pill-2,
+  .status-demo-pill-3 {
+    animation: none !important;
+  }
+
+  .status-demo-pill-1 {
+    opacity: 1 !important;
+  }
+
+  .status-demo-pill-2,
+  .status-demo-pill-3 {
+    opacity: 0 !important;
+  }
+}
+/* Carte de démonstration de la landing */
+.theme-light .status-demo-box {
+  background-color: #111747 !important;
+  border-color: #272c61 !important;
+  color: #f8fafc !important;
+}
+
+.theme-light .status-demo-box h3,
+.theme-light .status-demo-box .theme-task-title {
+  color: #f8fafc !important;
+}
+
+.theme-light .status-demo-box .theme-task-secondary {
+  color: #cbd5e1 !important;
+}
+
+/* Le mode sombre garde également la carte blanche */
+.theme-dark .status-demo-box {
+  background-color: #ffffff !important;
+  border-color: #e4e4e7 !important;
+  color: #171717 !important;
+}
+
+.theme-dark .status-demo-box h3,
+.theme-dark .status-demo-box .theme-task-title {
+  color: #171717 !important;
+}
+
+.theme-dark .status-demo-box .theme-task-secondary {
+  color: #52525b !important;
+}
+/* =========================================================
+   CARTE ANIMÉE DU HERO
+   La grande carte entière est sombre en mode clair.
+   ========================================================= */
+
+.theme-light .status-demo-card {
+  background-color: #060b4f !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.theme-light .status-demo-card .status-demo-title {
+  color: #ffffff !important;
+}
+
+.theme-light .status-demo-card .status-demo-category {
+  color: #cbd5e1 !important;
+}
+
+.theme-dark .status-demo-card {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  border: 1px solid #e4e4e7;
+}
+
+.theme-dark .status-demo-card .status-demo-title {
+  color: #171717 !important;
+}
+
+.theme-dark .status-demo-card .status-demo-category {
+  color: #71717a !important;
+}
+
+
+/* Textes spécifiques du Hero */
+.theme-light .hero-description {
+  color: #171717 !important;
+}
+
+.theme-light .hero-eyebrow {
+  color: #ffffff !important;
+}
+
+.theme-dark .hero-description {
+  color: #cbd5e1 !important;
+}
+
+.theme-dark .hero-eyebrow {
+  color: #ffffff !important;
+}
+
+
+/* Titre "Aufgaben erstellen" */
+.theme-light .hero-step-title {
+  color: #171717 !important;
+}
+
+.theme-dark .hero-step-title {
+  color: #ffffff !important;
+}
+
+
+/* Petit carré de la carte animée */
+.theme-light .status-demo-checkbox {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.theme-dark .status-demo-checkbox {
+  border-color: #d4d4d8 !important;
+  background-color: #ffffff !important;
+}
+
+
+/* =========================================================
+   FIX — carré animé de la carte de démonstration
+   ========================================================= */
+
+.status-demo-box {
+  width: 28px !important;
+  height: 28px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border-radius: 8px !important;
+  border-width: 2px !important;
+  border-style: solid !important;
+
+  animation: cardStatusColor 9s ease-in-out infinite !important;
+}
+
+.status-demo-check {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+
+  color: white !important;
+
+  animation: cardCheckFade 9s ease-in-out infinite !important;
+}
+
+/* MODE CLAIR */
+.theme-light .status-demo-box {
+  background-color: #e4e4e7;
+  border-color: #d4d4d8;
+}
+
+/* MODE SOMBRE */
+.theme-dark .status-demo-box {
+  background-color: #e4e4e7;
+  border-color: #d4d4d8;
+}
+
+/* On ne cache jamais le SVG */
+.theme-light .status-demo-check,
+.theme-dark .status-demo-check {
+  color: white !important;
+}
+
+/* Respecte la préférence système pour les animations */
+@media (prefers-reduced-motion: reduce) {
+  .status-demo-box {
+    animation: none !important;
+    background-color: #e4e4e7 !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .status-demo-check {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+
+/* =========================================================
+   FIX — carré animé de la carte de démonstration
+   ========================================================= */
+
+.status-demo-box {
+  width: 28px !important;
+  height: 28px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border-radius: 8px !important;
+  border-width: 2px !important;
+  border-style: solid !important;
+
+  animation: cardStatusColor 9s ease-in-out infinite !important;
+}
+
+.status-demo-check {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+
+  color: white !important;
+
+  animation: cardCheckFade 9s ease-in-out infinite !important;
+}
+
+/* MODE CLAIR */
+.theme-light .status-demo-box {
+  background-color: #e4e4e7;
+  border-color: #d4d4d8;
+}
+
+/* MODE SOMBRE */
+.theme-dark .status-demo-box {
+  background-color: #e4e4e7;
+  border-color: #d4d4d8;
+}
+
+/* On ne cache jamais le SVG */
+.theme-light .status-demo-check,
+.theme-dark .status-demo-check {
+  color: white !important;
+}
+
+/* Respecte la préférence système pour les animations */
+@media (prefers-reduced-motion: reduce) {
+  .status-demo-box {
+    animation: none !important;
+    background-color: #e4e4e7 !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .status-demo-check {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+
+/* Carré animé de la carte Hero */
+.status-demo-box {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+  border: 2px solid #ffffff !important;
+  background-color: transparent !important;
+  animation: cardStatusColor 9s ease-in-out infinite !important;
+}
+
+.status-demo-box .status-demo-check {
+  color: #ffffff !important;
+  width: 16px !important;
+  height: 16px !important;
+  animation: cardCheckFade 9s ease-in-out infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-demo-box {
+    animation: none !important;
+    background-color: #e4e4e7 !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .status-demo-box .status-demo-check {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+
+/* Correction définitive du check de la carte animée */
+.status-demo-box .status-demo-check {
+  position: relative !important;
+  z-index: 10 !important;
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  animation: cardCheckFade 9s ease-in-out infinite !important;
+}
+
+@keyframes cardCheckFade {
+  0%, 63% {
+    opacity: 0 !important;
+    transform: scale(0.5);
+  }
+
+  72%, 96% {
+    opacity: 1 !important;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0 !important;
+    transform: scale(0.5);
+  }
+}
+
+/* Même avec les préférences "réduire les animations",
+   le check reste visible */
+@media (prefers-reduced-motion: reduce) {
+  .status-demo-box .status-demo-check {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+}
+
+
+/* Correction définitive du check de la carte animée */
+.status-demo-box .status-demo-check {
+  position: relative !important;
+  z-index: 10 !important;
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  animation: cardCheckFade 9s ease-in-out infinite !important;
+}
+
+@keyframes cardCheckFade {
+  0%, 63% {
+    opacity: 0 !important;
+    transform: scale(0.5);
+  }
+
+  72%, 96% {
+    opacity: 1 !important;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0 !important;
+    transform: scale(0.5);
+  }
+}
+
+/* Même avec les préférences "réduire les animations",
+   le check reste visible */
+@media (prefers-reduced-motion: reduce) {
+  .status-demo-box .status-demo-check {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+}
+
+
+/* =========================================================
+   CHECKBOX DE LA CARTE ANIMÉE — VERSION PROPRE
+   ========================================================= */
+
+.status-demo-box {
+  position: relative !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  flex-shrink: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border: 2px solid #9ca3af !important;
+  border-radius: 8px !important;
+  background: #111747 !important;
+
+  animation: demoCheckboxBackground 4s ease-in-out infinite !important;
+}
+
+.status-demo-check {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+
+  opacity: 0 !important;
+  transform: scale(0.5) !important;
+
+  animation: demoCheckboxCheck 4s ease-in-out infinite !important;
+}
+
+@keyframes demoCheckboxBackground {
+  0% {
+    background: #111747;
+    border-color: #9ca3af;
+  }
+
+  40% {
+    background: #111747;
+    border-color: #9ca3af;
+  }
+
+  50% {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+  }
+
+  90% {
+    background: #22c55e;
+    border-color: #22c55e;
+  }
+
+  100% {
+    background: #111747;
+    border-color: #9ca3af;
+  }
+}
+
+@keyframes demoCheckboxCheck {
+  0% {
+    opacity: 0 !important;
+    transform: scale(0.5);
+  }
+
+  40% {
+    opacity: 0 !important;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 1 !important;
+    transform: scale(1);
+  }
+
+  90% {
+    opacity: 1 !important;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0 !important;
+    transform: scale(0.5);
+  }
+}
+
+
+/* =========================================================
+   ANIMATED TASK CARD — VERSION PROPRE
+   ========================================================= */
+
+/* La carte en mode CLAIR = bleu nuit + textes blancs */
+.theme-light .animated-task-card {
+  background-color: #060b4f !important;
+  color: #ffffff !important;
+}
+
+.theme-light .animated-task-title {
+  color: #ffffff !important;
+}
+
+.theme-light .animated-task-secondary {
+  color: #cbd5e1 !important;
+}
+
+/* La carte en mode SOMBRE = blanche + textes noirs */
+.theme-dark .animated-task-card {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+}
+
+.theme-dark .animated-task-title {
+  color: #171717 !important;
+}
+
+.theme-dark .animated-task-secondary {
+  color: #71717a !important;
+}
+
+/* =========================================================
+   PETIT CARRE
+   ========================================================= */
+
+/* Base du carré en mode clair */
+.theme-light .status-demo-box {
+  border-color: #818cf8 !important;
+  color: #ffffff !important;
+}
+
+/* Base du carré en mode sombre */
+.theme-dark .status-demo-box {
+  border-color: #d4d4d8 !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   ANIMATION DU PETIT CARRE
+   ========================================================= */
+
+@keyframes statusDemoBoxAnimation {
+
+  0%,
+  30% {
+    background-color: transparent;
+    border-color: #818cf8;
+  }
+
+  36%,
+  63% {
+    background-color: #facc15;
+    border-color: #facc15;
+  }
+
+  69%,
+  96% {
+    background-color: #22c55e;
+    border-color: #22c55e;
+  }
+
+  100% {
+    background-color: transparent;
+    border-color: #818cf8;
+  }
+}
+
+@keyframes statusDemoCheckAnimation {
+
+  0%,
+  63% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  69%,
+  96% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.status-demo-box {
+  animation: statusDemoBoxAnimation 9s ease-in-out infinite !important;
+}
+
+.status-demo-check {
+  color: #ffffff !important;
+  opacity: 0;
+  animation: statusDemoCheckAnimation 9s ease-in-out infinite !important;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .status-demo-box {
+    animation: none !important;
+    background-color: #22c55e !important;
+    border-color: #22c55e !important;
+  }
+
+  .status-demo-check {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+
+}
+
+
+/* Boutons du haut — mode clair */
+.theme-light .hero-top-button {
+  background-color: #8b5cf6 !important;
+  color: #ffffff !important;
+}
+
+/* Boutons du haut — mode sombre */
+.theme-dark .hero-top-button {
+  background-color: #8b5cf6 !important;
+  color: #ffffff !important;
+}
+
+
+/* WEB-ANWENDUNG + TO-DO MANAGEMENT */
+.hero-top-button {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* =========================================================
+   PROJECT OVERVIEW — MODE CLAIR
+   ========================================================= */
+
+.theme-light .hero-feature-title {
+  color: #171717 !important;
+}
+
+.theme-light .hero-feature-description {
+  color: #171717 !important;
+}
+
+/* MODE SOMBRE */
+.theme-dark .hero-feature-title {
+  color: #ffffff !important;
+}
+
+.theme-dark .hero-feature-description {
+  color: #cbd5e1 !important;
+}
+
+
+/* ===== TODO PAGE : MODE CLAIR ===== */
+
+.theme-light .theme-heading {
+  color: #171717 !important;
+}
+
+.theme-light .theme-secondary {
+  color: #52525b !important;
+}
+
+/* Titres / sections */
+.theme-light .theme-card {
+  color: #171717;
+}
+
+/* Boutons de pagination */
+.theme-light .theme-control {
+  color: #171717 !important;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+}
+
+.theme-light .theme-control:hover {
+  background: #f3f4f6 !important;
+  border-color: #8b5cf6 !important;
+  color: #7c3aed !important;
+}
+
+/* ===== TODO PAGE : MODE SOMBRE ===== */
+
+.theme-dark .theme-heading {
+  color: #ffffff !important;
+}
+
+.theme-dark .theme-secondary {
+  color: #cbd5e1 !important;
+}
+
+.theme-dark .theme-control {
+  color: #ffffff !important;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+}
+
+.theme-dark .theme-control:hover {
+  background: #7c3aed !important;
+  border-color: #8b5cf6 !important;
+  color: #ffffff !important;
+}
+
+
+/* Auth links/buttons — dark mode */
+.dark .auth-google,
+.dark .auth-login-link {
+  color: white !important;
+}
+
+
+/* SIGNUP / LOGIN — texte blanc en mode sombre */
+html.dark .auth-google,
+body.dark .auth-google,
+html[data-theme="dark"] .auth-google,
+body[data-theme="dark"] .auth-google,
+.dark .auth-google,
+html.dark .auth-login-link,
+body.dark .auth-login-link,
+html[data-theme="dark"] .auth-login-link,
+body[data-theme="dark"] .auth-login-link,
+.dark .auth-login-link {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* Auth — texte visible en mode sombre */
+.theme-dark .auth-google {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.theme-dark .auth-login-link {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* Auth links - dark mode */
+.theme-dark .auth-login-link {
+  color: #ffffff !important;
+}
+
+.theme-dark .auth-login-link:hover {
+  color: #ffffff !important;
+}

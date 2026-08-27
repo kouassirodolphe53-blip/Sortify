@@ -48,3 +48,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
   },
 });
+
+export async function getSession() {
+  try {
+    return await auth();
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      "type" in error &&
+      error.type === "JWTSessionError"
+    ) {
+      return null;
+    }
+    throw error;
+  }
+}
