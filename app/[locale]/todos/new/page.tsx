@@ -26,7 +26,7 @@ export default async function NewTaskPage() {
   return (
     <main className="theme-page min-h-screen bg-[#0b1038] px-4 py-10 text-white sm:py-12">
       <div className="mx-auto max-w-2xl space-y-6">
-        <Link href="/todos" className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-white/15">
+        <Link href="/todos" className="theme-control inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition hover:border-[#8b5cf6] hover:text-[#7c3aed]">
           {t("taskForm.backToList")}
         </Link>
 
@@ -127,7 +127,7 @@ export default async function NewTaskPage() {
 
             <button
               type="submit"
-              className="mt-2 w-full rounded-2xl bg-zinc-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800"
+              className="mt-2 w-full rounded-2xl bg-[#8b5cf6] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#7c3aed]"
             >
               {t("taskForm.save")}
             </button>

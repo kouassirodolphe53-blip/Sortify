@@ -436,7 +436,7 @@ export default async function TodosPage({
                 key={task.id}
                 href={`/${locale}/todos/${task.id}/edit`}
                 className={clsx(
-                  "theme-task-card flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 shadow-sm transition hover:border-[#8b5cf6]/60 hover:shadow-md",
+                  "theme-task-card grid grid-cols-1 items-center gap-3 rounded-xl border px-4 py-3 shadow-sm transition hover:border-[#8b5cf6]/60 hover:shadow-md lg:grid-cols-[auto_minmax(300px,2fr)_90px_auto_auto_auto_minmax(0,1fr)]",
                   task.status === "ERLEDIGT"
                     ? "border-l-4 border-green-500 opacity-70"
                     : "border-l-4 border-gray-300"
@@ -454,14 +454,14 @@ export default async function TodosPage({
                 />
 
                 {/* TITRE */}
-                <h2 className="theme-task-title min-w-[180px] flex-1 text-base font-semibold">
+                <h2 className="theme-task-title min-w-0 break-words text-base font-semibold leading-tight lg:whitespace-normal">
                   {task.title}
                 </h2>
 
                 {/* STATUS */}
                 <span
                   className={clsx(
-                    "shrink-0 rounded-full px-3 py-1 text-xs font-semibold",
+                    "flex min-w-[90px] shrink-0 items-center justify-center rounded-full px-3 py-1 text-center text-xs font-semibold",
                     statusStyle[task.status]
                   )}
                 >
