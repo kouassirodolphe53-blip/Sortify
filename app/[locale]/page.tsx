@@ -89,8 +89,18 @@ export default async function HomePage() {
               {t("home.subtitle")}
             </p>
 
-            <div className="mt-8">
-              <AnimatedTaskCard />
+            <div className="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+              <div className="w-full">
+                <AnimatedTaskCard />
+              </div>
+
+              <div className="flex justify-center lg:justify-end">
+                <img
+                  src="/fc0860d0-bdb1-4d1d-9a08-73d76c8f29af.png"
+                  alt="Illustration de gestion des tâches"
+                  className="w-full max-w-[420px] object-contain"
+                />
+              </div>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -111,7 +121,7 @@ export default async function HomePage() {
                   </Link>
                   <Link
                     href="/login"
-                    className="rounded-md bg-white px-6 py-3 text-sm font-semibold text-[#0b1038] transition hover:bg-white/90"
+                    className="rounded-md border border-[#8b5cf6] bg-white px-6 py-3 text-sm font-semibold text-[#7c3aed] transition hover:bg-[#f5f3ff]"
                   >
                     {t("common.login")}
                   </Link>
@@ -120,13 +130,6 @@ export default async function HomePage() {
             </div>
 
           </div>
-            <div className="mt-10 flex justify-center lg:mt-0">
-              <img
-                src="/garcon-ordinateur.png"
-                alt="Garçon travaillant sur un ordinateur avec bureau, notes, calendrier et plante"
-                className="w-full max-w-[420px] object-contain"
-              />
-            </div>
 
         </section>
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/auth";
-import { signInAction, signInWithGoogle } from "@/lib/actions";
+import { signInAction } from "@/lib/actions";
 import { getTranslations } from "next-intl/server";
 
 export default async function LoginPage() {
@@ -39,15 +39,6 @@ export default async function LoginPage() {
               {t("common.login")}
             </h1>
           </header>
-
-          <form action={signInWithGoogle}>
-            <button
-              type="submit"
-              className="w-full rounded-md border border-black/10 bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-slate-100 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
-            >
-              Google
-            </button>
-          </form>
 
           <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/auth";
-import { registerAction, signInWithGoogle } from "@/lib/actions";
+import { registerAction } from "@/lib/actions";
 import { getTranslations } from "next-intl/server";
 
 export default async function SignupPage() {
@@ -21,15 +21,6 @@ export default async function SignupPage() {
             {t("common.createAccount")}
           </h1>
         </header>
-
-        <form action={signInWithGoogle}>
-          <button
-            type="submit"
-            className="auth-google w-full rounded-md border border-black/10 bg-black/[0.03] px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-black/[0.08] dark:border-white/15 dark:bg-white/10 dark:!text-white dark:hover:bg-white/15"
-          >
-            Google
-          </button>
-        </form>
 
         <div className="my-4 flex items-center gap-3">
           <div className="h-px flex-1 bg-white/10" />

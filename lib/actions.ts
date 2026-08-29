@@ -115,8 +115,20 @@ export async function signInAction(formData: FormData) {
   await signIn("credentials", { ...Object.fromEntries(formData), redirectTo: "/todos" });
 }
 
-export async function signOutAction() {
-  await signOut();
+export async function signOutAction(formData: FormData) {
+  const locale = formData.get("locale")?.toString() || "de";
+  await signOut({ redirectTo: `/${locale}` });
+}
+
+export async function updateTaskCategory(taskId: number, categoryId: number | null) {
+  await prisma.task.update({
+    where: { id: taskId },
+    data: {
+      categoryId,
+    },
+  });
+
+  revalidatePath("/todos");
 }
 
 export async function deleteTask(taskId: number) {
@@ -125,6 +137,3 @@ export async function deleteTask(taskId: number) {
   redirect("/todos");
 }
 
-export async function signInWithGoogle() {
-  await signIn("google", { redirectTo: "/todos" });
-}
