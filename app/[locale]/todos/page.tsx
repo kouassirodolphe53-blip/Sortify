@@ -143,6 +143,7 @@ export default async function TodosPage({
   const statusFilter = getParam("status") || "";
   const categoryFilter = getParam("categoryId") || "";
   const tagFilter = getParam("tagId") || "";
+  const newTaskId = getParam("newTask") || "";
 
   const where: {
     status?: Status;
@@ -270,33 +271,27 @@ export default async function TodosPage({
     <main className="theme-page min-h-screen py-10 sm:py-12">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
 
-        {/* HEADER */}
-        <header className="relative flex items-center justify-between border-b border-black/10 py-4 pr-24 sm:pr-28 dark:border-white/10">
-          <Link
-            href={`/${locale}`}
-            className={`${bricolage.className} text-xl font-bold tracking-tight`}
+        {/* LOGOUT */}
+        <form
+          action={signOutAction}
+          className="fixed right-24 top-4 z-50 sm:right-28"
+        >
+          <input type="hidden" name="locale" value={locale} />
+          <button
+            type="submit"
+            className="rounded-md bg-[#8b5cf6] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#7c3aed]"
           >
-            Sortify
-          </Link>
-
-          <form action={signOutAction}>
-            <input type="hidden" name="locale" value={locale} />
-            <button
-              type="submit"
-              className="rounded-md bg-[#8b5cf6] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#7c3aed]"
-            >
-              {t("common.logout")}
-            </button>
-          </form>
-        </header>
+            {t("common.logout")}
+          </button>
+        </form>
 
         {/* HERO */}
-        <section className="py-20 sm:py-24">
+        <section className="py-12 sm:py-16">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
 
             {/* TEXTE */}
             <div className="max-w-3xl">
-              <p className="text-sm font-semibold text-[#c084fc]">
+              <p className="text-sm font-semibold text-[#8b5cf6] dark:text-white">
                 {t("dashboard.welcome", {
                   name: displayName,
                 })}
@@ -436,7 +431,7 @@ export default async function TodosPage({
                 key={task.id}
                 href={`/${locale}/todos/${task.id}/edit`}
                 className={clsx(
-                  "theme-task-card grid grid-cols-1 items-center gap-3 rounded-xl border px-4 py-3 shadow-sm transition hover:border-[#8b5cf6]/60 hover:shadow-md lg:grid-cols-[auto_minmax(300px,2fr)_90px_auto_auto_auto_minmax(0,1fr)]",
+                  "theme-task-card grid grid-cols-1 items-center gap-3 rounded-xl border px-4 py-3 shadow-sm transition hover:border-[#8b5cf6]/60 hover:shadow-md lg:grid-cols-[12px_minmax(0,1fr)_110px_180px_180px_160px_180px]",
                   task.status === "ERLEDIGT"
                     ? "border-l-4 border-green-500 opacity-70"
                     : "border-l-4 border-gray-300"
@@ -449,14 +444,24 @@ export default async function TodosPage({
                     "h-3 w-3 shrink-0 rounded-full ring-4 ring-black/5",
                     task.status === "ERLEDIGT"
                       ? "bg-emerald-400"
-                      : "bg-[#8b5cf6]"
+                      : task.status === "IN_ARBEIT"
+                        ? "bg-amber-400"
+                        : "bg-gray-400"
                   )}
                 />
 
                 {/* TITRE */}
-                <h2 className="theme-task-title min-w-0 break-words text-base font-semibold leading-tight lg:whitespace-normal">
-                  {task.title}
-                </h2>
+                <div className="flex min-w-0 items-center gap-2">
+                  <h2 className="theme-task-title min-w-0 break-words text-base font-semibold leading-tight lg:whitespace-normal">
+                    {task.title}
+                  </h2>
+
+                  {String(task.id) === newTaskId && (
+                    <span className="shrink-0 rounded-full bg-[#8b5cf6] px-2 py-1 text-[10px] font-bold text-white">
+                      {t("dashboard.newTask")}
+                    </span>
+                  )}
+                </div>
 
                 {/* STATUS */}
                 <span
@@ -519,7 +524,7 @@ export default async function TodosPage({
                   href={buildFilterUrl({
                     page: String(page - 1),
                   })}
-                  className="theme-control rounded-md px-5 py-3 text-sm font-semibold transition"
+                  className="theme-control rounded-md px-5 py-3 text-sm font-semibold transition hover:bg-[#8b5cf6] hover:text-white dark:hover:bg-white/10 dark:hover:text-white"
                 >
                   {t("dashboard.back")}
                 </a>
@@ -548,7 +553,7 @@ export default async function TodosPage({
                   href={buildFilterUrl({
                     page: String(page + 1),
                   })}
-                  className="theme-control rounded-md px-5 py-3 text-sm font-semibold transition"
+                  className="theme-control rounded-md px-5 py-3 text-sm font-semibold transition hover:bg-[#8b5cf6] hover:text-white dark:hover:bg-white/10 dark:hover:text-white"
                 >
                   {t("dashboard.next")}
                 </a>

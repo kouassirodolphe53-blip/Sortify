@@ -170,16 +170,15 @@ export default async function HomePage() {
             <div className="flex gap-5 border-l-2 border-[#8b5cf6] pl-5">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#a78bfa]">
-                  Schritt 01
+                  {t("home.step1Label")}
                 </p>
 
                 <h3 className="hero-step-title mt-1 font-semibold">
-                  Aufgaben erstellen
+                  {t("home.step1Title")}
                 </h3>
 
                 <p className="mt-1 text-sm leading-6 text-slate-400">
-                  Neue Aufgaben können schnell und übersichtlich angelegt
-                  werden.
+                  {t("home.step1Desc")}
                 </p>
               </div>
             </div>
@@ -187,16 +186,15 @@ export default async function HomePage() {
             <div className="flex gap-5 border-l-2 border-[#8b5cf6] pl-5">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#a78bfa]">
-                  Schritt 02
+                  {t("home.step2Label")}
                 </p>
 
                 <h3 className="hero-step-title mt-1 font-semibold">
-                  Aufgaben organisieren
+                  {t("home.step2Title")}
                 </h3>
 
                 <p className="mt-1 text-sm leading-6 text-slate-400">
-                  Aufgaben können kategorisiert und nach ihrem Status
-                  organisiert werden.
+                  {t("home.step2Desc")}
                 </p>
               </div>
             </div>
@@ -204,16 +202,15 @@ export default async function HomePage() {
             <div className="flex gap-5 border-l-2 border-[#8b5cf6] pl-5">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#a78bfa]">
-                  Schritt 03
+                  {t("home.step3Label")}
                 </p>
 
                 <h3 className="hero-step-title mt-1 font-semibold">
-                  Fortschritt verfolgen
+                  {t("home.step3Title")}
                 </h3>
 
                 <p className="mt-1 text-sm leading-6 text-slate-400">
-                  Der aktuelle Stand jeder Aufgabe bleibt jederzeit
-                  nachvollziehbar.
+                  {t("home.step3Desc")}
                 </p>
               </div>
             </div>

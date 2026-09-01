@@ -14,10 +14,10 @@
   },
   "dashboard": {
     "title": "Tâches et responsables",
-    "welcome": "Bon retour, {name} 👋",
+    "welcome": "Bon retour, {name}",
     "description": "Organisez vos tâches, définissez vos priorités et gardez une vue d'ensemble.",
     "tasksSection": "Vos tâches",
-    "newTask": "+ Nouvelle tâche",
+    "newTask": "Nouveau",
     "assignedTo": "Assigné à",
     "dueDate": "Échéance",
     "noTasks": "Aucune tâche pour le moment.",
@@ -79,12 +79,21 @@
     "demoCategory": "Études",
     "feature1Title": "Catégories & tags",
     "feature1Desc": "Classe tes tâches par projet et ajoute autant de tags que tu veux.",
-    "feature2Title": "Filtres intelligents",
+    "feature2Title": "Trouver rapidement une tâche",
     "feature2Desc": "Retrouve n'importe quelle tâche en quelques secondes — par statut, catégorie ou tag.",
     "feature3Title": "Trois langues",
     "feature3Desc": "Allemand, anglais, français — change à tout moment.",
     "feature4Title": "Connexion sécurisée",
     "feature4Desc": "Les mots de passe sont stockés chiffrés avec Argon2.",
-    "footerTagline": "Construit avec Next.js, Prisma et un peu de café."
+    "footerTagline": "Construit avec Next.js, Prisma et un peu de café.",
+    "step1Label": "Étape 01",
+    "step1Title": "Créer des tâches",
+    "step1Desc": "Crée rapidement et clairement de nouvelles tâches.",
+    "step2Label": "Étape 02",
+    "step2Title": "Organiser les tâches",
+    "step2Desc": "Organise les tâches par catégorie et par statut.",
+    "step3Label": "Étape 03",
+    "step3Title": "Suivre la progression",
+    "step3Desc": "Garde à tout moment une vue claire du statut de chaque tâche."
   }
 }

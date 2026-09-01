@@ -40,16 +40,6 @@ export default async function LoginPage() {
             </h1>
           </header>
 
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
-
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {t("common.or")}
-            </span>
-
-            <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
-          </div>
-
           <form action={signInAction} className="space-y-4">
 
             <input

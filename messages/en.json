@@ -14,10 +14,10 @@
   },
   "dashboard": {
     "title": "Tasks and Owners",
-    "welcome": "Welcome back, {name} 👋",
+    "welcome": "Welcome back, {name}",
     "description": "Organize your tasks, set priorities, and keep track of everything.",
     "tasksSection": "Your tasks",
-    "newTask": "+ New Task",
+    "newTask": "New",
     "assignedTo": "Assigned to",
     "dueDate": "Due",
     "noTasks": "No tasks yet.",
@@ -79,12 +79,21 @@
     "demoCategory": "Studies",
     "feature1Title": "Categories & tags",
     "feature1Desc": "Sort tasks by project and add as many tags as you like.",
-    "feature2Title": "Smart filters",
+    "feature2Title": "Find tasks quickly",
     "feature2Desc": "Find any task in seconds — by status, category, or tag.",
     "feature3Title": "Three languages",
     "feature3Desc": "German, English, French — switch anytime.",
     "feature4Title": "Securely signed in",
     "feature4Desc": "Passwords are stored encrypted with Argon2.",
-    "footerTagline": "Built with Next.js, Prisma and a bit of coffee."
+    "footerTagline": "Built with Next.js, Prisma and a bit of coffee.",
+    "step1Label": "Step 01",
+    "step1Title": "Create tasks",
+    "step1Desc": "Create new tasks quickly and clearly.",
+    "step2Label": "Step 02",
+    "step2Title": "Organize tasks",
+    "step2Desc": "Organize tasks by category and status.",
+    "step3Label": "Step 03",
+    "step3Title": "Track progress",
+    "step3Desc": "Keep track of the current status of every task."
   }
 }

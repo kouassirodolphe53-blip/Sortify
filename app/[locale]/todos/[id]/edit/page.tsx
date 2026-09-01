@@ -9,9 +9,9 @@ import { getCategoryTranslationKey } from "@/lib/categories";
 export default async function EditTaskPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ locale: string; id: string }>;
 }) {
-  const { id } = await params;
+  const { locale, id } = await params;
   const taskId = parseInt(id, 10);
   if (Number.isNaN(taskId)) notFound();
 
@@ -153,7 +153,7 @@ export default async function EditTaskPage({
             </button>
           </form>
 
-          <form action={deleteTask.bind(null, task.id)} className="mt-3">
+          <form action={deleteTask.bind(null, task.id, locale)} className="mt-3">
             <button
               type="submit"
               className="w-full rounded-2xl border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-100"

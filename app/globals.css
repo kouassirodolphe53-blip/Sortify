@@ -295,23 +295,6 @@ body {
   }
 }
 
-@keyframes cardCheckFade {
-  0%, 63% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-
-  72%, 96% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-}
-
 @keyframes pillFade1 {
   0%, 30% {
     opacity: 1;
@@ -351,27 +334,21 @@ body {
 }
 
 .status-demo-box {
-  position: relative !important;
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  min-height: 28px !important;
-  flex-shrink: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border: 2px solid #d4d4d8 !important;
-  border-radius: 8px !important;
-  animation: cardStatusColor 9s ease-in-out infinite !important;
-}
-
-.status-demo-check {
   display: block !important;
   width: 16px !important;
   height: 16px !important;
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-  animation: cardCheckFade 9s ease-in-out infinite !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  flex-shrink: 0 !important;
+  border: 2px solid #d4d4d8 !important;
+  border-radius: 9999px !important;
+  animation: cardStatusColor 9s ease-in-out infinite !important;
+}
+
+.status-demo-pill-1,
+.status-demo-pill-2,
+.status-demo-pill-3 {
+  transition: opacity 200ms ease;
 }
 
 .status-demo-pill-1 {
@@ -393,6 +370,7 @@ body {
 .theme-light .animated-task-card {
   background-color: #060b4f !important;
   color: #ffffff !important;
+  border-color: rgba(139, 92, 246, 0.7) !important;
 }
 
 .theme-light .animated-task-title {
@@ -403,9 +381,21 @@ body {
   color: #cbd5e1 !important;
 }
 
+.theme-light .animated-task-category {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.theme-light .animated-task-tag {
+  color: #a5b4fc !important;
+  background-color: rgba(99, 102, 241, 0.16) !important;
+}
+
 .theme-dark .animated-task-card {
   background-color: #ffffff !important;
   color: #171717 !important;
+  border-color: rgba(139, 92, 246, 0.5) !important;
 }
 
 .theme-dark .animated-task-title {
@@ -416,13 +406,23 @@ body {
   color: #71717a !important;
 }
 
+.theme-dark .animated-task-category {
+  color: #3f3f46 !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.theme-dark .animated-task-tag {
+  color: #4f46e5 !important;
+  background-color: #eef2ff !important;
+}
+
 /* =========================================================
    ACCESSIBILITÉ
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .status-demo-box,
-  .status-demo-check,
   .status-demo-pill-1,
   .status-demo-pill-2,
   .status-demo-pill-3 {
@@ -434,21 +434,18 @@ body {
     border-color: #22c55e !important;
   }
 
-  .status-demo-check {
-    opacity: 1 !important;
-    transform: scale(1) !important;
-  }
-
   .status-demo-pill-1 {
-    opacity: 1 !important;
-  }
-
-  .status-demo-pill-2,
-  .status-demo-pill-3 {
     opacity: 0 !important;
   }
-}
 
+  .status-demo-pill-2 {
+    opacity: 0 !important;
+  }
+
+  .status-demo-pill-3 {
+    opacity: 1 !important;
+  }
+}
 
 /* =========================================================
    FEEDBACK PROFESSEUR — CATEGORIES

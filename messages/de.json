@@ -14,10 +14,10 @@
   },
   "dashboard": {
     "title": "Aufgaben und Verantwortliche",
-    "welcome": "Willkommen zurück, {name} 👋",
+    "welcome": "Willkommen zurück, {name}",
     "description": "Organisiere deine Aufgaben, setze Prioritäten und behalte den Überblick.",
     "tasksSection": "Deine Aufgaben",
-    "newTask": "+ Neue Aufgabe",
+    "newTask": "Neu",
     "assignedTo": "Zugewiesen an",
     "dueDate": "Fällig",
     "noTasks": "Noch keine Aufgaben vorhanden.",
@@ -79,12 +79,21 @@
     "demoCategory": "Studium",
     "feature1Title": "Kategorien & Tags",
     "feature1Desc": "Ordne Aufgaben nach Projekt und versieh sie mit beliebig vielen Tags.",
-    "feature2Title": "Intelligente Filter",
+    "feature2Title": "Aufgaben schnell finden",
     "feature2Desc": "Finde jede Aufgabe in Sekunden – nach Status, Kategorie oder Tag.",
     "feature3Title": "Drei Sprachen",
     "feature3Desc": "Deutsch, Englisch, Französisch – jederzeit umschaltbar.",
     "feature4Title": "Sicher angemeldet",
     "feature4Desc": "Passwörter werden mit Argon2 verschlüsselt gespeichert.",
-    "footerTagline": "Gebaut mit Next.js, Prisma und ein bisschen Kaffee."
+    "footerTagline": "Gebaut mit Next.js, Prisma und ein bisschen Kaffee.",
+    "step1Label": "Schritt 01",
+    "step1Title": "Aufgaben erstellen",
+    "step1Desc": "Neue Aufgaben können schnell und übersichtlich angelegt werden.",
+    "step2Label": "Schritt 02",
+    "step2Title": "Aufgaben organisieren",
+    "step2Desc": "Aufgaben können kategorisiert und nach ihrem Status organisiert werden.",
+    "step3Label": "Schritt 03",
+    "step3Title": "Fortschritt verfolgen",
+    "step3Desc": "Der aktuelle Stand jeder Aufgabe bleibt jederzeit nachvollziehbar."
   }
 }

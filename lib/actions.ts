@@ -57,9 +57,9 @@ export async function createTask(formData: FormData) {
     };
   }
 
-  await prisma.task.create({ data });
+  const createdTask = await prisma.task.create({ data });
   revalidatePath("/todos");
-  redirect("/todos");
+  redirect(`/todos?newTask=${createdTask.id}`);
 }
 
 export async function updateTask(taskId: number, formData: FormData) {
@@ -131,9 +131,9 @@ export async function updateTaskCategory(taskId: number, categoryId: number | nu
   revalidatePath("/todos");
 }
 
-export async function deleteTask(taskId: number) {
+export async function deleteTask(taskId: number, locale: string = "de") {
   await prisma.task.delete({ where: { id: taskId } });
-  revalidatePath("/todos");
-  redirect("/todos");
+  revalidatePath(`/${locale}/todos`);
+  redirect(`/${locale}/todos`);
 }
 
