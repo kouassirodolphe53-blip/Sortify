@@ -73,6 +73,41 @@ export default function CategorySelect({
             fr: "Santé",
             en: "Health",
           },
+          "Achats": {
+            de: "Einkauf",
+            fr: "Achats",
+            en: "Shopping",
+          },
+          "Famille": {
+            de: "Familie",
+            fr: "Famille",
+            en: "Family",
+          },
+          "Finances": {
+            de: "Finanzen",
+            fr: "Finances",
+            en: "Finance",
+          },
+          "Maison": {
+            de: "Zuhause",
+            fr: "Maison",
+            en: "Home",
+          },
+          "Administratif": {
+            de: "Verwaltung",
+            fr: "Administratif",
+            en: "Administration",
+          },
+          "Projet": {
+            de: "Projekt",
+            fr: "Projet",
+            en: "Project",
+          },
+          "Autre": {
+            de: "Sonstiges",
+            fr: "Autre",
+            en: "Other",
+          },
         };
 
         const label = labels[category.name]?.[locale] ?? category.name;
