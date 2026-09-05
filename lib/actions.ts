@@ -137,3 +137,11 @@ export async function deleteTask(taskId: number, locale: string = "de") {
   redirect(`/${locale}/todos`);
 }
 
+export async function updateTaskStatus(taskId: number, status: Status) {
+  await prisma.task.update({
+    where: { id: taskId },
+    data: { status },
+  });
+
+  revalidatePath("/todos");
+}

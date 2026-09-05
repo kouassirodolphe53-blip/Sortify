@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/auth";
 import { signOutAction } from "@/lib/actions";
 import CategorySelect from "@/components/CategorySelect";
+import StatusSelect from "@/components/StatusSelect";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Bricolage_Grotesque } from "next/font/google";
@@ -334,7 +335,7 @@ export default async function TodosPage({
           <div className="theme-card rounded-2xl border p-4 shadow-lg sm:p-5">
 
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
-              
+
               {/* STATUS */}
               <div className="flex-1">
                 <label className="theme-secondary mb-1 block text-xs font-medium">
@@ -464,26 +465,50 @@ export default async function TodosPage({
                 </div>
 
                 {/* STATUS */}
-                <span
-                  className={clsx(
-                    "flex min-w-[90px] shrink-0 items-center justify-center rounded-full px-3 py-1 text-center text-xs font-semibold",
-                    statusStyle[task.status]
-                  )}
-                >
-                  {statusLabel[task.status]}
-                </span>
-
+<StatusSelect
+  taskId={task.id}
+  value={task.status}
+/>
                 {/* DATE */}
-                <span className="theme-task-secondary shrink-0 text-xs">
-                  {t("dashboard.dueDate")}: {formatDate(task.dueDate)}
+                <span
+                  className="theme-task-secondary flex shrink-0 items-center gap-2 text-xs"
+                  title={t("dashboard.dueDate")}
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <rect x="3" y="4" width="18" height="17" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <span>{formatDate(task.dueDate)}</span>
                 </span>
 
                 {/* ASSIGNATION */}
-                <span className="theme-task-secondary shrink-0 text-xs">
-                  {t("dashboard.assignedTo")}:{" "}
-                  {task.user
-                    ? task.user.name ?? task.user.email
-                    : t("dashboard.unassigned")}
+                <span
+                  className="theme-task-secondary flex shrink-0 items-center gap-2 text-xs"
+                  title={t("dashboard.assignedTo")}
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
+                  </svg>
+                  <span>
+                    {task.user
+                      ? task.user.name ?? task.user.email
+                      : t("dashboard.unassigned")}
+                  </span>
                 </span>
 
                 {/* CATÉGORIE */}
